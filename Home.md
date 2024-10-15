@@ -12,3 +12,4 @@ Useful resources:
 - gmesh: https://gmsh.info/
 - rustBCA: https://github.com/lcpp-org/RustBCA
 - pyGITR: https://github.com/jguterl/pyGITR
+- https://github.com/jguterl/pyGITRM
