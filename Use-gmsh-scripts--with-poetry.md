@@ -31,7 +31,7 @@ poetry install
 
 3) Generate a mesh
 
-An example is provided in `GITRmProject/gmsh_automated_scripts/example/DiMES_mesh_generation.py`
+An example is provided in `GITRmProject/gmsh_automated_scripts/example/DiMES_mesh_generation.py`. 
 
 
 
