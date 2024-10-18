@@ -1,3 +1,7 @@
+# BEFORE INSTALLATION
+
+GITRm is composed of several modules 
+
 # INSTALLATION
 
 Once you have all authorizations from gitHub, installing GITRm on Omega should be straightforward. 
