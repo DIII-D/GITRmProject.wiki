@@ -1,4 +1,4 @@
-0) Before starting it is recommended create a dedicated environment.
+0) Before starting it is recommended creating a dedicated environment.
 
 In case you are using a conda/mamba environment manager, you could use the following script, you can personalize the environment name (envname) as you wish:
 
