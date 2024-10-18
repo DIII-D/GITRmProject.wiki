@@ -193,12 +193,12 @@ cd $ROOT
 export ROOT=/home/username/GITRm_install
 ```
 
-3) Make it executable. If your installer filename is 'install_gitrm.sh', run the following command:
+4) Make it executable. If your installer filename is 'install_gitrm.sh', run the following command:
 
 ```bash
 chmod +x install_gitrm.sh
 ```
-4) Launch the installer, if you are still in your root you could simply run:
+5) Launch the installer, if you are still in your root you could simply run:
 
 ```bash
 ./install_gitrm.sh
