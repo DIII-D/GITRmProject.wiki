@@ -13,9 +13,9 @@ Here is a list of all the projects you will need access to (note that access to 
 
 # INSTALLATION
 
-Once you have all authorizations from gitHub, installing GITRm on Omega should be straightforward. 
+Once you have obtained all the necessary GitHub authorizations, installing GITRm on Omega should be straightforward.
 
-1) Choose your root path (i.e. the path where you intend to install GITRm). For instance this could be: /home/username/GITRm_install
+1) Choose your root path **in omega** (i.e. the path where you intend to install GITRm). For instance this could be: /home/username/GITRm_install
 
 2) Copy and save the following bash script (which we will call 'install_gitrm.sh') in your root directory (e.g. in GITRm_install)
 
