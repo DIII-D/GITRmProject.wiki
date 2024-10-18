@@ -4,7 +4,7 @@ GITRm consists of multiple GitHub projects. During installation, each module is 
 
 Below is a list of all the projects you will need access to:
 
-[KOKKOS](https://github.com/kokkos/kokkos.git)
+KOKKOS (https://github.com/kokkos/kokkos.git)
 PUMIPIC
 ENGPAR
 OMEGA_H
