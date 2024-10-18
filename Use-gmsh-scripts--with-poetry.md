@@ -1,3 +1,11 @@
+# it is recommended to use this script in a conda/mamba environment, .e.g. with:
+ # mamba create -n GITRMProject python=3.11 matplotlib numpy spyder=5.5`
+ # mamba activate GITRMProject`
+ # cd GITRMProject/gmsh_automated_scripts
+ # poetry install
+# In case of liblglui missin pleasae install sudo apt-get -y install libglu1
+
+
 1) Install poetry in a system wide config
 
 If you utilize conda/mamba, activate the base enviromnent and run in the shell
