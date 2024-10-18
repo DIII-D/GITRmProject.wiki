@@ -1,6 +1,14 @@
 # BEFORE INSTALLATION
 
-GITRm is composed of several modules 
+GITRm consists of multiple GitHub projects. During installation, each module is fetched and compiled locally (you can verify this by reviewing the 'install_gitrm.sh' file, which is provided in the next section of this wiki page). Therefore, it is essential to have access to all GitHub repositories before beginning the installation process.
+
+Below is a list of all the projects you will need access to:
+
+[KOKKOS](https://github.com/kokkos/kokkos.git)
+PUMIPIC
+ENGPAR
+OMEGA_H
+GITRM
 
 # INSTALLATION
 
