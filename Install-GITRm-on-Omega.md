@@ -2,13 +2,14 @@
 
 GITRm consists of multiple GitHub projects. During installation, each module is fetched and compiled locally (you can verify this by reviewing the 'install_gitrm.sh' file, which is provided in the next section of this wiki page). Therefore, it is essential to have access to all GitHub repositories before beginning the installation process.
 
-Below is a list of all the projects you will need access to:
+Here is a list of all the projects you will need access to (note that access to the parent repositories as SCOREC could be also required):
 
-KOKKOS (https://github.com/kokkos/kokkos.git)
-PUMIPIC
-ENGPAR
-OMEGA_H
-GITRM
+- KOKKOS (https://github.com/kokkos/kokkos.git)
+- OMEGA_H (https://github.com/SCOREC/omega_h.git)
+- ENGPAR (https://github.com/SCOREC/EnGPar.git engpar)
+- CABANA (https://github.com/ECP-copa/Cabana.git cabana)
+- PUMIPIC (https://github.com/SCOREC/pumi-pic.git)
+- GITRM (git@github.com:DIII-D/gitrm.git)
 
 # INSTALLATION
 
