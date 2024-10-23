@@ -82,3 +82,47 @@ cmake -S omega_h -B ${BDIR%%install}\
 cd ${BDIR%%install}
 make -j8 install
 ```
+
+## Convert a Gmsh mesh file (.msh) into an Omega_h mesh file (.osh)
+
+Converting a mesh file (.msh) generated with Gmsh into an omega_h mesh file (.osh) is performed in Omega_h with the `msh2osh` tool, which comes with Omega_h to handle this conversion.
+
+Once Omega_h is installed in your root (e.g. ROOT=/home/username/project_dir) you should have the `msh2osh` executable in the following path:
+ROOT/omega_h-install/bin/.
+
+The user is invited to add this location to the list of _environment paths_ copying and pasting the following line to its ~/.bashrc file
+
+```bash
+export PATH=/home/username/project_dir/omega_h-install/bin/:$PATH
+```
+In this way the bin path will be added to the environment path variable ($PATH) of your machine. $PATH contains all environment paths as a string separated by `:`.
+
+Update your environmental paths:
+
+```bash
+source ~/.bashrc
+```
+Check again all your environment paths:
+
+```bash
+echo $PATH
+```
+
+If the path is well set (e.g. no typos) and updated, running this line should output only your new environment path where msh2osh is present
+
+```bash
+which msh2osh
+```
+
+In order to avoid missing necessary libraries for conversion you would have to add /home/username/project_dir/omega_h-install/lib64 to 
+the library path variable of your environment (called $LD_LIBRARY_PATH). Repeat steps precedents to modify your ~/.bashrc file.
+
+```bash
+export LD_LIBRARY_PATH=/home/username/project_dir/omega_h-install/lib64:$LD_LIBRARY_PATH
+```
+
+The tool `msh2osh` can be directly used from the command line to convert a filename.msh ---> filename.osh as here shown
+
+```bash
+msh2osh filename.msh filename.osh
+```
