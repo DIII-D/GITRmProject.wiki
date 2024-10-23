@@ -129,6 +129,8 @@ msh2osh filename.msh filename.osh
 
 ### Example of function created to convert files automatically
 
+This is function is an executable called `convert_msh` wrote in bash.
+
 ```bash
 function convert_msh
 {
