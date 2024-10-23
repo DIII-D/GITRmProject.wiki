@@ -126,3 +126,24 @@ The tool `msh2osh` can be directly used from the command line to convert a filen
 ```bash
 msh2osh filename.msh filename.osh
 ```
+
+# Example of function created to convert files automatically
+
+```bash
+function convert_msh
+{
+    if [ $# -lt 1 ]; then # if less than one argument passed to function convert_msh -> print messages and return
+        echo "msh file missing...";
+        echo "usage: convert_msh *.msh";
+        return;
+    fi; 
+    file=$1 # first argument is stored in variable file
+    if [[ ! $file == *.msh ]]; then # check if file is a .msh file
+        echo "error: file extension must be .msh";
+        return;
+    else
+        echo "converting with msh2osh: $file --> ${file%.msh}.osh"
+        msh2osh $file ${file%.msh}.osh; # if file is .msh then use msh2osh file to perform conversion into a .osh file
+    fi
+}
+```
