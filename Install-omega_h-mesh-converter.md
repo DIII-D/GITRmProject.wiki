@@ -1,4 +1,4 @@
-## Omega-h
+# Omega-h
 
 The library omega_h is required to install and run GITR-M and to convert a mesh file, e.g. from SimModeler or GMSH, into an omega_h format. 
 The instructions below are for installing omega_h for the purpose of converting meshes.
