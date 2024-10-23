@@ -127,7 +127,7 @@ The tool `msh2osh` can be directly used from the command line to convert a filen
 msh2osh filename.msh filename.osh
 ```
 
-# Example of function created to convert files automatically
+### Example of function created to convert files automatically
 
 ```bash
 function convert_msh
