@@ -57,7 +57,6 @@ export BDIR=$ROOT/build-omegah-kokkosOff-cudaOff-simOn/install
 export SIMMETRIX_ROOT=/home/guterlj/boundary/simmetrix/ 
 export SIMMETRIX_INCLUDE_DIR=$SIMMETRIX_ROOT/2023.1-231028/include
 export SIMMETRIX_LIB_DIR=$SIMMETRIX_ROOT/2023.1-231028/lib/x64_rhel8_gcc83
-#mpicxx here /fusion/usc/c8/opt/env/gcc-8.3.1/bin/
 
 module purge
 module load env/gcc8.x
