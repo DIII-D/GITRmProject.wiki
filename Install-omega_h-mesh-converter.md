@@ -47,7 +47,7 @@ export ROOT=/home/username/boundary/project_dir
 -DOmega_h_USE_SimModSuite=off \
 ```
 
-# Script to copy in your installation file and modify
+### Script to copy in your installation file and modify
 
 ```bash
 export ROOT=/home/username/boundary/project_dir
