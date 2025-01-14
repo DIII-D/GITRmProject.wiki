@@ -28,7 +28,7 @@ GITRm requires a series of input files to run simulations effectively. Below is 
 7. **LU File**
    - **Format:** `.nc`
    - **Purpose:** Maps plasma background data to the OmegaH mesh of GITRm.  
-   - **Note:** This file must be regenerated if the geometry or plasma background changes (script available in `pyGITRm`).  
+   - **Note:** This file must be regenerated if the geometry or plasma background changes (script available in [pyGITRm](https://github.com/jguterl/pyGITRM/wiki)).  
 
 8. **ADAS Rates Files**  
    - **Format:** One `.nc` file per species  
