@@ -6,24 +6,27 @@ GITRm requires a series of input files to run simulations effectively. Below is 
    The main executable file for running simulations.  
 
 2. **Mesh File**  
-   - **Format:** OmegaH  
+   - **Format:** `.osh` (OmegaH)
    - Represents the computational domain for the simulation.  
 
 3. **Partition File**  
-   - **Format:** `.nc`  
+   - **Format:** `.nc` (netCDF4)
    - Divides the mesh into smaller domains and assigns each partition to a different GPU.  
 
 4. **Background Plasma Profiles**  
    - **Format:** `.nc`  
    - Contains essential plasma parameters such as density, temperature, and gradients.  
 
-5. **Magnetic Field File**  
+5. **Magnetic Field File**
+   - **Format:** `.nc`  
    - **Purpose:** Derived from magnetic equilibrium reconstructions and used to simulate the plasma background.  
 
 6. **Sputtered Flux Profile**  
+   - **Format:** `.nc`
    - **Purpose:** Specifies spatial sampling distribution for the transported species at the start of the simulation.  
 
-7. **LU File**  
+7. **LU File**
+   - **Format:** `.nc`
    - **Purpose:** Maps plasma background data to the OmegaH mesh of GITRm.  
    - **Note:** This file must be regenerated if the geometry or plasma background changes (script available in `pyGITRm`).  
 
@@ -31,7 +34,8 @@ GITRm requires a series of input files to run simulations effectively. Below is 
    - **Format:** One `.nc` file per species  
    - Includes ionization and recombination rates for each simulated particle.  
 
-9. **Surface Model File(s)**  
+9. **Surface Model File(s)**
+   - **Format:** `.nc`
    - Contains models for sputtered species and material mixing.  
    - **Note:** Multiple files can be used if required. You can choose the model file in the InputConfig file (read below)
 
