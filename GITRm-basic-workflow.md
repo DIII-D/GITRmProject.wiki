@@ -18,7 +18,7 @@ The main executable file for running simulations.
 - **Purpose:** Contains essential plasma parameters such as density, temperature, and gradients.
 
 ### 5. **Magnetic Field File**
-- **Purpose:** Derived from magnetic equilibrium reconstructions and used to validate the plasma background.
+- **Purpose:** Derived from magnetic equilibrium reconstructions and used to simulate the plasma background.
 
 ### 6. **Sputtered Flux Profile**
 - **Purpose:** Specifies spatial sampling distribution for the transported species at the start of the simulation.
@@ -33,7 +33,7 @@ The main executable file for running simulations.
 
 ### 9. **Surface Model File(s)**
 - **Purpose:** Contains models for sputtered species and material mixing.  
-- **Note:** Multiple files can be used if required.
+- **Note:** Multiple files can be used if required, you can choose the model to use in the Input Configuration Files (read below).
 
 ### 10. **Particle Initializer File (Optional)**
 - **Purpose:** Defines initial particle velocities, positions, and attributes.  
@@ -52,6 +52,7 @@ Once the required input files are ready, two additional files are used to config
   - Sheath model
   - Sputtered distribution
   - Other parameters
+  - ...
 
 ### 2. **`run.sh` File**
 - **Purpose:** Contains run commands and a list of all required input files.
