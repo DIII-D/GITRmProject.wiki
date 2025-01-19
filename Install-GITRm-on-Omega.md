@@ -213,7 +213,7 @@ git clone -b MultiSpecies git@github.com:SCOREC/gitrm.git
 ```
 Removing `-b <branchname>` from your git clone line automatically retrieves the main version of GITRm.
 
-5) Before running `install_gitrm.sh`, it’s crucial to carefully review the options provided to the `cmake` command (which should be at thend of 'install_gitrm.sh'). A key consideration is ensuring that GITRm is configured to handle the file format you plan to use (either classic NetCDF or HDF5/NetCDF4).
+5) Before running `install_gitrm.sh`, it’s crucial to carefully review the options provided to the `cmake` command (which should be at the end of 'install_gitrm.sh'). A key consideration is ensuring that GITRm is configured to handle the file format you plan to use (either classic NetCDF or HDF5/NetCDF4).
 
 If you intend to use input files in the classic NetCDF format, make sure to set the following `cmake` options accordingly:
 
