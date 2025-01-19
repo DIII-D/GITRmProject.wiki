@@ -2,7 +2,7 @@
 
 GITRm requires a series of input files to run simulations effectively. Below is a detailed list of these files:
 
-**ATTENTION**: depending on how you built GITRm your input NetCDF (.nc format) file will need to be either classic NetCDF format or in HDF5/NetCDF4 format, please check: [Install GITRm on Omega](InstallGITRm) for further information. Since Both classic NetCDF and NetCDF4 formats share the same extension `.nc` you need to manually check if they are classic NetCDF or NetCDF4. To do so, run the following commands:
+**ATTENTION**: depending on how you built GITRm your input NetCDF (.nc format) file will need to be either classic NetCDF format or in HDF5/NetCDF4 format, please check: [Install GITRm on Omega](Install GITRm on Omega) for further information. Since Both classic NetCDF and NetCDF4 formats share the same extension `.nc` you need to manually check if they are classic NetCDF or NetCDF4. To do so, run the following commands:
 
 a) Check for classic NetCDF: 
 ```bash 
