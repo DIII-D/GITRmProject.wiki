@@ -2,19 +2,6 @@
 
 GITRm requires a series of input files to run simulations effectively. Below is a detailed list of these files:
 
-**ATTENTION**: depending on how you built GITRm your input NetCDF (.nc format) file will need to be either classic NetCDF format or in HDF5/NetCDF4 format, please check [Install GITRm on Omega](Install-GITRm-on-Omega) page, for further information. Since Both classic NetCDF and NetCDF4 formats share the same extension `.nc` you need to manually check if they are classic NetCDF or NetCDF4. To do so, run the following commands:
-
-a) Check for classic NetCDF: 
-```bash 
-ncdump -k input_file.nc 
-```
-
-b) Conversion to NetCDF4 from classic: 
-```bash 
-nccopy -k netCDF-4 input_file.nc output_file.nc
-```
-
-
 1. **GITRm Executable**  
    The main executable file for running simulations.  
 
@@ -23,7 +10,7 @@ nccopy -k netCDF-4 input_file.nc output_file.nc
    - Represents the computational domain for the simulation.  
 
 3. **Partition File**  
-   - **Format:** `.nc` (netCDF4)
+   - **Format:** `.nc` (NetCDF4 or classic NetCDF formats)
    - Divides the mesh into smaller domains and assigns each partition to a different GPU.  
 
 4. **Background Plasma Profiles**  
@@ -55,6 +42,19 @@ nccopy -k netCDF-4 input_file.nc output_file.nc
 10. **Particle Initializer File (Optional)**  
     - Defines initial particle velocities, positions, and attributes.  
     - **Note:** Usually inferred from other files and not commonly used, but available as an option.  
+
+**ATTENTION**: depending on how you built GITRm your input NetCDF (.nc format) file will need to be either classic NetCDF format or in HDF5/NetCDF4 format, please check [Install GITRm on Omega](Install-GITRm-on-Omega) page, for further information. Since Both classic NetCDF and NetCDF4 formats share the same extension `.nc` you need to manually check if they are classic NetCDF or NetCDF4. To do so, run the following commands:
+
+a) Check for classic NetCDF: 
+```bash 
+ncdump -k input_file.nc 
+```
+
+b) Conversion to NetCDF4 from classic: 
+```bash 
+nccopy -k netCDF-4 input_file.nc output_file.nc
+```
+
 
 ---
 
