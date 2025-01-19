@@ -231,10 +231,15 @@ Otherwise (HDF5/NetCDF4 - better formats for large data files):
 
 **ATTENTION**: both classic NetCDF and NetCDF4 formats share the same extension `.nc` despite NetCDF4 is based on HDF5 format. To check if your input files are in the right `.nc` (classic NetCDF or NetCDF4) run the following commands:
 
-a) Check for classic NetCDF: ```bash ncdump -k input_file.nc ```
+a) Check for classic NetCDF: 
+```bash 
+ncdump -k input_file.nc 
+```
 
-b) Conversion to NetCDF4 from classic ```bash nccopy -k netCDF-4 input_file.nc output_file.nc ```
-
+b) Conversion to NetCDF4 from classic: 
+```bash 
+nccopy -k netCDF-4 input_file.nc output_file.nc
+```
 
 6) Now your `install_gitrm.sh` should be ready. Make it executable by running the following command:
 
