@@ -43,7 +43,9 @@ GITRm requires a series of input files to run simulations effectively. Below is 
     - Defines initial particle velocities, positions, and attributes.  
     - **Note:** Usually inferred from other files and not commonly used, but available as an option.  
 
-**ATTENTION**: depending on how you built GITRm your input NetCDF (.nc format) file will need to be either classic NetCDF format or in HDF5/NetCDF4 format, please check [Install GITRm on Omega](Install-GITRm-on-Omega) page, for further information. Since Both classic NetCDF and NetCDF4 formats share the same extension `.nc` you need to manually check if they are classic NetCDF or NetCDF4. To do so, run the following commands:
+**ATTENTION**: The format of your input NetCDF (`.nc`) files depends on how GITRm was built. They must be either in the classic NetCDF format or the HDF5/NetCDF4 format. For more details, refer to the [Install GITRm on Omega](Install-GITRm-on-Omega) page.
+
+Since both classic NetCDF and NetCDF4 formats use the same `.nc` file extension, you will need to manually verify the file format. To check the format, run the following commands:
 
 a) Check for classic NetCDF: 
 ```bash 
