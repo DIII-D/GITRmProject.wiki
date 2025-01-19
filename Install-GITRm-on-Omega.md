@@ -176,7 +176,7 @@ fi
 
 cd $ROOT
 
-git clone git@github.com:DIII-D/gitrm.git
+git clone -b MultiSpecies git@github.com:SCOREC/gitrm.git
 cd gitrm
 git pull
 sed -i "s,<hdf5.h>,\"${H5_INCLUDE_}\",g" src/GitrmInputOutput.hpp
@@ -206,12 +206,43 @@ cd $ROOT
 export ROOT=/home/username/GITRm_install
 ```
 
-4) Make it executable. If your installer filename is 'install_gitrm.sh', run the following command:
+4) choose the GITRm version to install selecting the branch from the SCOREC project. To date, the most updated branch is called: 'MultiSpecies', your 'install_gitrm.sh' should indeed contain this line:
+
+```bash
+git clone -b MultiSpecies git@github.com:SCOREC/gitrm.git
+```
+Removing `-b <branchname>` from your git clone line automatically retrieves the main version of GITRm.
+
+5) Before running `install_gitrm.sh`, it’s crucial to carefully review the options provided to the `cmake` command. A key consideration is ensuring that GITRm is configured to handle the file format you plan to use (either classic NetCDF or HDF5/NetCDF4).
+
+If you intend to use input files in the classic NetCDF format, make sure to set the following `cmake` options accordingly:
+
+```bash
+ -DGITRm_USE_NETCDF=1\
+ -DGITRm_USE_HDF5=0      
+```
+
+Otherwise (HDF5/NetCDF4 - better formats for large data files):
+
+```bash
+ -DGITRm_USE_NETCDF=0\
+ -DGITRm_USE_HDF5=1      
+```
+
+**ATTENTION**: both classic NetCDF and NetCDF4 formats share the same extension `.nc` despite NetCDF4 is based on HDF5 format. To check if your input files are in the right `.nc` (classic NetCDF or NetCDF4) run the following commands:
+
+a) Check for classic NetCDF: ```bash ncdump -k input_file.nc ```
+
+b) Conversion to NetCDF4 from classic ```bash nccopy -k netCDF-4 input_file.nc output_file.nc ```
+
+
+6) Now your `install_gitrm.sh` should be ready. Make it executable by running the following command:
 
 ```bash
 chmod +x install_gitrm.sh
 ```
-5) Launch the installer, if you are still in your root you could simply run:
+
+7) Launch the installer, if you are still in your root you could simply run:
 
 ```bash
 ./install_gitrm.sh
