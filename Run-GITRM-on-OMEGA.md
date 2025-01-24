@@ -150,9 +150,23 @@ While running GITRm in parallel the slurm Run `srun` command is called twice:
 If the second `srun` call includes additional or conflicting resource allocation parameters, it can cause a resource allocation conflict.
 Resources allocated by the `gpus` function are automatically inherited within the session.
 
-## Debugging tools
+## Verify Resource Allocation
+To confirm that the resources are being properly utilized, you can use the following commands within the session:
+
+Check GPU usage:
+
+```bash
+nvidia-smi
+```
+
+Check allocated CPUs, memory, and nodes:
+
+```bash
+scontrol show job $SLURM_JOB_ID
+```
 
 To watch how many GPUs are running in your session, type:
+
 ```bash
 watch nvidia-smi
 ``` 
