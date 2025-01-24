@@ -6,7 +6,7 @@ Workflow:
 1. access OMEGA GPUs using `gpus` function
 2. run bash file `simpleRun.sh` to execute GITRm
 
-## Accessing Omega GPUs
+### Accessing Omega GPUs
 
 GITRm is usually compiled to run on GPUs, for this reason you might want to access GPUs in your cluster before launching the executable.
 In Omega GPUs can be accessed using the function called `gpus`. Suggestion: save `gpus` in your `~/.bashrc` file and source it: `source ~/.bashrc`.
