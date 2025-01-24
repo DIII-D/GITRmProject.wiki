@@ -1,23 +1,134 @@
-bashrc file:
+# Procedure
+1. Ask for resources in omega: you can ask CPUs or GPUs using the functions `worker_node` and `gpus` respectively and reported down below. **Suggestion**: copy these functions in your `~/.bashrc` file, then source it `source ~/.bashrc`.
+2. Run a `.sh` file with instructions for the resources manager SLURM and to run executable using `sbatch` command (you can personalize it as you want). An example of `.sh` file for this purpose 
+  - example: 
+    ```bash
+    sbatch 
 
-**GPU nodes request**
+
+ATTENTION, if you use you may get an squeue wuth R (running) status even if executable failed. 
+
+# Functions to ask for resources
+
+---
+
+# Script Explanation
+
+### **Function: `worker_node`**
+This function allocates resources on a specific partition for CPU-based jobs.
+
 ```bash
 function worker_node() {
-      local partition="${1:-preemptable}"
-      local nnodes="${2:-1}"
-      local ncores="${3:-16}"
-      srun -p $partition -n $ncores -N $nnodes --pty /bin/bash
+    # Assign the first argument to 'partition', or default to 'preemptable' if not provided
+    local partition="${1:-preemptable}"
+    
+    # Assign the second argument to 'nnodes' (number of nodes), or default to 1
+    local nnodes="${2:-1}"
+    
+    # Assign the third argument to 'ncores' (number of cores), or default to 16
+    local ncores="${3:-16}"
+    
+    # Use the srun command to allocate resources and open an interactive shell
+    # -p $partition: Specifies the partition (e.g., 'preemptable')
+    # -n $ncores: Number of tasks (cores)
+    # -N $nnodes: Number of nodes
+    # --pty /bin/bash: Opens an interactive bash shell
+    srun -p $partition -n $ncores -N $nnodes --pty /bin/bash
 }
-
-
-function gpus() {
-      local partition="gpus"
-      local nnodes="${2:-1}"
-      local ncores="${3:-16}"
-      srun -p $partition -n $ncores -N $nnodes --gres=gpu:v100:1 --pty /bin/bash
-      }
-
 ```
+
+### **Function: `gpus`**
+This function allocates resources for GPU-based jobs in the `gpus` partition.
+
+```bash
+function gpus() {
+    # Set the partition to 'gpus'
+    local partition="gpus"
+    
+    # Assign the second argument to 'nnodes', or default to 1
+    local nnodes="${2:-1}"
+    
+    # Assign the third argument to 'ncores', or default to 16
+    local ncores="${3:-16}"
+    
+    # Use the srun command to allocate GPU resources and open an interactive shell
+    # -p $partition: Specifies the partition ('gpus')
+    # -n $ncores: Number of tasks (cores)
+    # -N $nnodes: Number of nodes
+    # --gres=gpu:v100:1: Requests 1 GPU of type 'v100'
+    # --pty /bin/bash: Opens an interactive bash shell
+    srun -p $partition -n $ncores -N $nnodes --gres=gpu:v100:1 --pty /bin/bash
+}
+```
+
+---
+
+## **Explanation of Parameters**
+1. **Partition (`$partition`)**:
+   - Specifies the partition to use for resource allocation.
+   - Defaults:
+     - `worker_node`: `preemptable`
+     - `gpus`: `gpus`
+
+2. **Number of Nodes (`$nnodes`)**:
+   - Specifies how many nodes to allocate.
+   - Default: `1`.
+
+3. **Number of Cores (`$ncores`)**:
+   - Specifies how many cores to allocate per node.
+   - Default: `16`.
+
+4. **GPU Request (`--gres`)** (in `gpus` function):
+   - Requests 1 GPU of type `v100`.
+
+---
+
+## **Default Behavior**
+If no arguments are provided:
+- `worker_node` defaults to:
+  - Partition: `preemptable`
+  - Nodes: `1`
+  - Cores: `16`
+- `gpus` defaults to:
+  - Partition: `gpus`
+  - Nodes: `1`
+  - Cores: `16`
+  - 1 GPU of type `v100`.
+
+---
+
+## **Usage Examples**
+
+### **1. Run `worker_node` with default parameters:**
+```bash
+worker_node
+```
+- Allocates 1 node with 16 cores on the `preemptable` partition.
+
+### **2. Run `worker_node` with custom parameters:**
+```bash
+worker_node "standard" 2 32
+```
+- Allocates 2 nodes with 32 cores on the `standard` partition.
+
+### **3. Run `gpus` with default parameters:**
+```bash
+gpus
+```
+- Allocates 1 node with 16 cores and 1 `v100` GPU on the `gpus` partition.
+
+### **4. Run `gpus` with custom parameters:**
+```bash
+gpus "gpus" 2 32
+```
+- Allocates 2 nodes with 32 cores and 1 `v100` GPU on the `gpus` partition.
+
+---
+
+### **Key Notes**
+- The `srun` command is used to allocate resources interactively in a batch scheduling system.
+- **Default values** are set using the `:-` syntax in `Bash`, e.g., `${1:-default_value}`.
+- `--pty /bin/bash` ensures the user gets an interactive shell on the allocated resources.
 **omega_h** should be also in pyGITRM copy it from there
 
 !when you use the gpus function you are not using the slurm to organize your job in the cluster
