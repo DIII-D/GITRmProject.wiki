@@ -29,12 +29,13 @@ function gpus() {
     # -n $ncores: Number of tasks (cores)
     # -N $nnodes: Number of nodes
     # --gres=gpu:v100:1: Requests 1 GPU of type 'v100' (type depends on machine! Omega GPU type is 'v100' or 'v70'?)
-    #  In case of issues, check if 'v100' GPU type matches the GPU type given to kokkos (should be v70 look in ))
+    #  In case of issues, check if 'v100' GPU type matches the GPU type given to kokkos (should be v70 look in https://github.com/DIII- 
+    # D/GITRmProject/wiki/Install-GITRm-on-Omega))
     # --pty /bin/bash: Opens an interactive bash shell
 
     srun -p $partition -n $ncores -N $nnodes --gres=gpu:v100:1 --pty /bin/bash
 }
-
+```
 
 ### Run bash file to execute GITRm
 
