@@ -93,7 +93,14 @@ $bin \
  ${td}/surface_model_GITRm_rustbca_C_W_d.nc \
  -
 ```
+From your target directory (`td`) run the following command and GITRm will be executed on single GPU:
 
+```bash
+./simpleRun.sh
+```
+Using the `sbatch` command before `./simpleRun.sh` is not needed since only the local node is requested.
+
+---
 ## Running GITRm with multicores and multithreads in Omega
 
 For heavy computations GITRm can use multiple GPUs. In such case, the user will need to ask more resources than 1 node to the cluster and this can be done in Omega by using the [SLURM](http://mkdocs.gat.com/Software/Slurm/) manager. 
