@@ -1,6 +1,6 @@
 # Simplest way to run GITRm
 
-The simplest way of running GITRm consist in simply running the executable file once all inputs are ready. The simplicity of this approach come s at the cost of performing simulations with only 1 node and 1 thread.
+The simplest way of running GITRm consist in simply running the executable file once all inputs are ready. The simplicity of this approach comes at the cost of performing simulations with only 1 node and 1 thread.
 
 Here is an example file `simpleRun.sh` to execute GITRm in the simplest way possible.
 
