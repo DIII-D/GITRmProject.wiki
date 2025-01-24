@@ -29,11 +29,8 @@ solps_matrix=lu.nc                         # transfer data from plasma matrix to
 bfile=bField.nc                            # magnetic field file
 mesh=176971_2.osh                          # mesh file
 
-# create link to GITRm executable file
-ln -s $bin GITRm_exe
-
 # list of parameters GITRm takes as input = input files
-./GITRm_exe \
+$bin \
  ${td}/${mesh}\
  ${td}/gitrm_sep_1.ptn \
  ${td}/$prof_solps \
