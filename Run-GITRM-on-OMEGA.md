@@ -11,7 +11,7 @@ Once the job is submitted you can check the status of your job with:
 squeue -u yourusername
 ```
 
-ATTENTION, if you ask for resources using `worker_node` or `gpus` functions you may get an squeue output showing R (running code) status even if executable failed. This is because the request of resources is still running. Check your log to understand exactly what is going on in this case.
+**ATTENTION!** If you ask for resources using `worker_node` or `gpus` functions you may get an squeue output showing R (running code) status even if executable failed. This is because the request of resources is still running. Check your log to understand exactly what is going on in this case.
 
 # Functions to ask for resources
 
