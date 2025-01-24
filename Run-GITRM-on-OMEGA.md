@@ -44,11 +44,11 @@ If no arguments are provided:
   - Nodes: `1`
   - Cores: `16`
   - 1 GPU of type `v100`.
----
+
 
 Please edit the default behavior if you want a different amount of nodes and cores without having to manually insert them each time.
 
-
+---
 
 ### Run bash file to execute GITRm
 
