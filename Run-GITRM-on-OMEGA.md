@@ -1,8 +1,42 @@
 ## Simplest way to run GITRm
 
-The simplest way of running GITRm consist in simply running the executable file once all inputs are ready. The simplicity of this approach comes at the cost of performing simulations with only 1 node and 1 thread. 
+The simplest way of running GITRm consist in simply running the executable file once all inputs are ready. The simplicity of this approach comes at the cost of performing simulations with only 1 node and 1 thread.
 
-**ATTENTION!**: GITRm is generally compiled to work only with GPUs. First of all you need to ask for GPUS using the functions:
+Workflow:
+1. access OMEGA GPUs using `gpus` function
+2. run bash file `simpleRun.sh` to execute GITRm
+
+### Accessing Omega GPUs
+
+GITRm is usually compiled to run on GPUs, for this reason you might want to access GPUs in your cluster before launching the executable.
+In Omega GPUs can be accessed using the function called `gpus`. Suggestion: save `gpus` in your `~/.bashrc` file and source it: `source ~/.bashrc`.
+
+The `gpus` function is here reported, please NOTE even if `gpus` can allocate an amount of resources greater than 1 node, in the simple run of GITRm only one node will be used anyway.
+
+```bash
+function gpus() {
+    # Set the partition to 'gpus'
+    local partition="gpus"
+    
+    # Assign the second argument to 'nnodes', or default to 1
+    local nnodes="${2:-1}"
+    
+    # Assign the third argument to 'ncores', or default to 16
+    local ncores="${3:-16}"
+    
+    # Use the srun command to allocate GPU resources and open an interactive shell
+    # -p $partition: Specifies the partition ('gpus')
+    # -n $ncores: Number of tasks (cores)
+    # -N $nnodes: Number of nodes
+    # --gres=gpu:v100:1: Requests 1 GPU of type 'v100' (type depends on machine! Omega GPU type is 'v100' or 'v70'?)
+    #  In case of issues, check if 'v100' GPU type matches the GPU type given to kokkos (should be v70 look in ))
+    # --pty /bin/bash: Opens an interactive bash shell
+
+    srun -p $partition -n $ncores -N $nnodes --gres=gpu:v100:1 --pty /bin/bash
+}
+
+
+### Run bash file to execute GITRm
 
 Here is an example file `simpleRun.sh` to execute GITRm in the simplest way possible.
 
@@ -49,6 +83,15 @@ $bin \
 ## Running GITRm with multicores and multithreads in Omega
 
 For heavy computations GITRm can use multiple GPUs. In such case, the user will need to ask more resources than 1 node to the cluster and this can be done by using the [SLURM](http://mkdocs.gat.com/Software/Slurm/) manager. 
+
+The code cannot be simply executed as one in `simpleRun.sh`, you need commands like `srun` or `mpirun` to run the executable. These commands are used primarily in High-Performance Computing (HPC) and parallel computing environments where multiple CPUs, GPUs, or distributed computing nodes are involved. 
+
+In other words, you can use `./exe` for simple, single-node, and non-parallel programs. However:
+- Use **`srun`** (Slurm Run) for resource management in a cluster with Slurm.
+- Use **`mpirun`** (Message Passing Interface) or **`mpiexec`** for running MPI-based parallel programs.
+- These tools are necessary in HPC environments to ensure efficient, scalable, and conflict-free execution of distributed or parallel applications.
+
+As shown for the simple run case, you will need to access GPUs nodes even in this case using the gpus() function.
 
 1. Ask for resources in omega: you can ask CPUs or GPUs using the functions `worker_node` and `gpus` respectively which are reported down below. **Suggestion**: copy these functions in your `~/.bashrc` file, then source it `source ~/.bashrc`.
 2. Run a `.sh` file with instructions for the resources manager SLURM and to run executable using `sbatch` command (you can personalize it as you want). An example of `.sh` file for this purpose 
