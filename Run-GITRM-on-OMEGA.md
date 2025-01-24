@@ -20,6 +20,27 @@ function gpus() {
 ```
 **omega_h** should be also in pyGITRM copy it from there
 
+!when you use the gpus function you are not using the slurm to organize your job in the cluster
+you should use a .sh batch file with all slurm commands. Something like:
+
+# -------- SLURM Directives --------- #
+
+# --job-name=NAME: Sets the name of the job as NAME for identification.
+# --output=log.%j: Redirects standard output file (stdout) to a log file named log.<job_id>, where %j is replaced with the SLURM job ID.
+# --error=log.%j: Redirects standard error (stderr) to the same log file.
+
+# you could also write: --output=log-%x-%j.out, %x: This placeholder will be replaced with the job name, %j will be replaced by the job ID.
+
+# THE FOLLOWING LINES ARE NOT COMMENTED IN THE CONTEXT OF A SLURM JOB!
+
+# only if you call sbatch command in console these lines will be read
+
+
+#SBATCH --job-name=GITRM_dhyan_test
+#SBATCH --output=log.%j
+#SBATCH --error=log.%j
+
+
 - environment and library paths for omega_h mesh converter
 ```bash
 export PATH=/home/cappellil/omega_h_mesh_converter/omega_h-install/bin:$PATH
