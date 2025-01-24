@@ -115,6 +115,7 @@ From your target directory (`td`) run the following command and GITRm will be ex
 Using the `sbatch` command before `./simpleRun.sh` is not needed since only the local node is requested.
 
 ---
+
 ## Running GITRm with multicores and multithreads in Omega
 
 For heavy computations GITRm can use multiple GPUs. In such case, the user will need to ask more resources than 1 node to the cluster and this can be done in Omega by using the [SLURM](http://mkdocs.gat.com/Software/Slurm/) manager. 
@@ -126,7 +127,13 @@ To summarize: you can use `./exe` for simple, single-node, and non-parallel prog
 - Use **`mpirun`** (Message Passing Interface) or **`mpiexec`** for running MPI-based parallel programs.
 - These tools are necessary in HPC environments to ensure efficient, scalable, and conflict-free execution of distributed or parallel applications.
 
-As shown for the simple run case, you will need to access GPUs nodes even in this case using the same `gpus` function as before.
+The workflow is the same as for the simple run case. 
+
+Workflow:
+1. access OMEGA GPUs using `gpus` function
+2. run bash file `simpleRun.sh` to execute GITRm
+
+To read more about the gpus function and how to use it refer to the previous section of this page [Accessing Omega GPUs](#accessing_omega_gpus).
 
 1. Ask for resources in omega: you can ask CPUs or GPUs using the functions `worker_node` and `gpus` respectively which are reported down below. **Suggestion**: copy these functions in your `~/.bashrc` file, then source it `source ~/.bashrc`.
 2. Run a `.sh` file with instructions for the resources manager SLURM and to run executable using `sbatch` command (you can personalize it as you want). An example of `.sh` file for this purpose 
