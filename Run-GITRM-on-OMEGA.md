@@ -141,5 +141,18 @@ Running GITRm in parallel can be done using the `parallelRun.sh` file reported b
 sbatch parallelRun.sh
 ```
 
-# ISSUE
-**We have a conflict between the srun command in gpus and the srun command in `parallelRun.sh` how do we fix it?**
+# ISSUE - resource management conflicts
+
+While running GITRm in parallel the slurm Run `srun` command is called twice: 
+- the first time within `gpus` for resource allocation 
+- the second time within `parallelRun.sh` to execute GITRm 
+
+If the second time `srun` command is called other parameters for resource allocation are passed this will create a resource allocation conflict. 
+Resources allocated from the `gpus` call are inherited during the session.
+
+## Debugging tools
+
+To watch how many GPUs are running in your session, type:
+```bash
+watch nvidia-smi
+``` 
