@@ -1,18 +1,19 @@
 # Procedure
-1. Ask for resources in omega: you can ask CPUs or GPUs using the functions `worker_node` and `gpus` respectively and reported down below. **Suggestion**: copy these functions in your `~/.bashrc` file, then source it `source ~/.bashrc`.
+1. Ask for resources in omega: you can ask CPUs or GPUs using the functions `worker_node` and `gpus` respectively which are reported down below. **Suggestion**: copy these functions in your `~/.bashrc` file, then source it `source ~/.bashrc`.
 2. Run a `.sh` file with instructions for the resources manager SLURM and to run executable using `sbatch` command (you can personalize it as you want). An example of `.sh` file for this purpose 
   - example: 
     ```bash
-    sbatch 
+    sbatch file.sh
+    ``` 
+Once the job is submitted you can check the status of your job with:
 
+```bash
+squeue -u yourusername
+```
 
-ATTENTION, if you use you may get an squeue wuth R (running) status even if executable failed. 
+ATTENTION, if you ask for resources using `worker_node` or `gpus` functions you may get an squeue output showing R (running code) status even if executable failed. This is because the request of resources is still running. Check your log to understand exactly what is going on in this case.
 
 # Functions to ask for resources
-
----
-
-# Script Explanation
 
 ### **Function: `worker_node`**
 This function allocates resources on a specific partition for CPU-based jobs.
@@ -96,6 +97,9 @@ If no arguments are provided:
   - 1 GPU of type `v100`.
 
 ---
+
+Please edit the default behavior if you want a different amount of nodes and cores without having to manually insert them each time.
+
 
 ## **Usage Examples**
 
