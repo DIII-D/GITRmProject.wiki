@@ -1,3 +1,52 @@
+# Simplest way to run GITRm
+
+The simplest way of running GITRm consist in simply running the executable file once all inputs are ready. The simplicity of this approach come s at the cost of performing simulations with only 1 node and 1 thread.
+
+Here is an example file `simpleRun.sh` to execute GITRm in the simplest way possible.
+
+```bash
+# -------- SET GITRM PATHS -------- #
+
+# define working directory root paths
+export ROOT=/home/user/GITRMProject
+
+echo "Root directory: $ROOT"
+
+# define GITRM executable file path
+bin=$ROOT/MultiSpecies/build_OmegaGA-gitrm/GITRm
+
+echo "Executable path: $bin"
+
+# path to directory containing input files and output files (td = target directory)
+td=$ROOT/your/path/to/input/files
+
+echo "Target directory with input and output files: $td"
+
+# Define input files names
+prof_solps=profiles_solps_final_new.nc     # plasma profile
+prof_flux=DIII-D_flux.nc                   # sampling flux distribution
+solps_matrix=lu.nc                         # transfer data from plasma matrix to GITRm matrix (linear algebra)
+bfile=bField.nc                            # magnetic field file
+mesh=176971_2.osh                          # mesh file
+
+# create link to GITRm executable file
+ln -s $bin GITRm_exe
+
+# list of parameters GITRm takes as input = input files
+./GITRm_exe \
+ ${td}/${mesh}\
+ ${td}/gitrm_sep_1.ptn \
+ ${td}/$prof_solps \
+ ${td}/$prof_flux \
+ ${td}/$bfile \
+ ${td}/$solps_matrix \
+ ${td}/ADAS_Rates_C.nc \
+ ${td}/ADAS_Rates_W.nc \
+ ${td}/ftridynSelf.nc \
+ ${td}/surface_model_GITRm_rustbca_C_W_d.nc \
+ -
+```
+
 # Procedure
 1. Ask for resources in omega: you can ask CPUs or GPUs using the functions `worker_node` and `gpus` respectively which are reported down below. **Suggestion**: copy these functions in your `~/.bashrc` file, then source it `source ~/.bashrc`.
 2. Run a `.sh` file with instructions for the resources manager SLURM and to run executable using `sbatch` command (you can personalize it as you want). An example of `.sh` file for this purpose 
