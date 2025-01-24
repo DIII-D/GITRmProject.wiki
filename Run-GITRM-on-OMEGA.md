@@ -44,7 +44,10 @@ $bin \
  -
 ```
 
-# Procedure
+## Running GITRm with multicores and multithreads in Omega
+
+For heavy computations GITRm can use multiple GPUs. In such case, the user will need to ask more resources than 1 node to the cluster and this can be done by using the [SLURM](http://mkdocs.gat.com/Software/Slurm/) manager. The file `simpleRun.sh` has to be modified.
+
 1. Ask for resources in omega: you can ask CPUs or GPUs using the functions `worker_node` and `gpus` respectively which are reported down below. **Suggestion**: copy these functions in your `~/.bashrc` file, then source it `source ~/.bashrc`.
 2. Run a `.sh` file with instructions for the resources manager SLURM and to run executable using `sbatch` command (you can personalize it as you want). An example of `.sh` file for this purpose 
   - example: 
