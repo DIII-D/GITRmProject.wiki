@@ -45,8 +45,22 @@ If no arguments are provided:
   - Cores: `16`
   - 1 GPU of type `v100`.
 
-
 Please edit the default behavior if you want a different amount of nodes and cores without having to manually insert them each time.
+
+#### Example of gpus function usage
+
+**Run `gpus` with default parameters:**
+```bash
+gpus
+```
+- Allocates 1 node with 16 cores and 1 `v100` GPU on the `gpus` partition.
+
+**Run `gpus` with custom parameters:**
+```bash
+gpus "gpus" 2 32
+```
+- Allocates 2 nodes with 32 cores and 1 `v100` GPU on the `gpus` partition.
+
 
 ---
 
@@ -105,14 +119,14 @@ Using the `sbatch` command before `./simpleRun.sh` is not needed since only the 
 
 For heavy computations GITRm can use multiple GPUs. In such case, the user will need to ask more resources than 1 node to the cluster and this can be done in Omega by using the [SLURM](http://mkdocs.gat.com/Software/Slurm/) manager. 
 
-For parallel computing GITRm cannot be simply executed as shown in `simpleRun.sh`, commands like `srun` or `mpirun` are needed to run the executable. These commands are used primarily in High-Performance Computing (HPC) and parallel computing environments where multiple CPUs, GPUs, or distributed computing nodes are involved. 
+For parallel computing GITRm cannot be simply executed as shown in `simpleRun.sh`. Commands like `srun` or `mpirun` are needed to run the executable. These commands are used primarily in High-Performance Computing (HPC) and parallel computing environments where multiple CPUs, GPUs, or distributed computing nodes are involved. 
 
 To summarize: you can use `./exe` for simple, single-node, and non-parallel programs. However:
 - Use **`srun`** (Slurm Run) for resource management in a cluster with Slurm.
 - Use **`mpirun`** (Message Passing Interface) or **`mpiexec`** for running MPI-based parallel programs.
 - These tools are necessary in HPC environments to ensure efficient, scalable, and conflict-free execution of distributed or parallel applications.
 
-As shown for the simple run case, you will need to access GPUs nodes even in this case using the same gpus() function as before.
+As shown for the simple run case, you will need to access GPUs nodes even in this case using the same `gpus` function as before.
 
 1. Ask for resources in omega: you can ask CPUs or GPUs using the functions `worker_node` and `gpus` respectively which are reported down below. **Suggestion**: copy these functions in your `~/.bashrc` file, then source it `source ~/.bashrc`.
 2. Run a `.sh` file with instructions for the resources manager SLURM and to run executable using `sbatch` command (you can personalize it as you want). An example of `.sh` file for this purpose 
