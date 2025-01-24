@@ -1,4 +1,4 @@
-## Simplest way to run GITRm
+## Local run of GITRm (simplest method)
 
 The simplest way of running GITRm consist in simply running the executable file once all inputs are ready. The simplicity of this approach comes at the cost of performing simulations with only 1 node and 1 thread.
 
