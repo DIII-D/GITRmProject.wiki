@@ -1,6 +1,6 @@
-## Local run of GITRm (simplest method)
+## Run GITRm without sbatch 
 
-The simplest way of running GITRm consist in simply running the executable file once all inputs are ready. The simplicity of this approach comes at the cost of performing simulations with only 1 node and 1 thread.
+The simplest way of running GITRm consist in allocating the resources using a function called `gpus` and run the executable file once all inputs are ready. The simplicity of this approach comes at the cost of submitting jobs without using `sbatch` commands from SLURM.
 
 Workflow:
 1. access OMEGA GPUs using `gpus` function
@@ -64,7 +64,7 @@ gpus "gpus" 2 32
 
 ---
 
-### Run bash file to execute GITRm
+### Run bash file to execute GITRm 
 
 Here is an example file `simpleRun.sh` to execute GITRm in the simplest way possible.
 
@@ -112,40 +112,29 @@ From your target directory (`td`) run the following command and GITRm will be ex
 ```bash
 ./simpleRun.sh &>logfile
 ```
-Using the `sbatch` command before `./simpleRun.sh` is not needed since only the local node is requested.
+Using the `sbatch` command before `./simpleRun.sh` is not needed since job was already submitted with `gpus` function
 
 ---
 
-## Running GITRm with multicores and multithreads in Omega
+## Running GITRm with SLURM (not working yet)
 
-For heavy computations GITRm can use multiple GPUs. In such case, the user will need to ask more resources than 1 node to the cluster and this can be done in Omega by using the [SLURM](http://mkdocs.gat.com/Software/Slurm/) manager. 
+If you want to use `sbatch`, commands like `srun` or `mpirun` are used to run the executable. These commands are used primarily in High-Performance Computing (HPC) and parallel computing environments where multiple CPUs, GPUs, or distributed computing nodes are involved. 
 
-For parallel computing GITRm cannot be simply executed as shown in `simpleRun.sh`. Commands like `srun` or `mpirun` are needed to run the executable. These commands are used primarily in High-Performance Computing (HPC) and parallel computing environments where multiple CPUs, GPUs, or distributed computing nodes are involved. 
-
-To summarize: you can use `./exe` for simple, single-node, and non-parallel programs. However:
-- Use **`srun`** (Slurm Run) for resource management in a cluster with Slurm.
-- Use **`mpirun`** (Message Passing Interface) or **`mpiexec`** for running MPI-based parallel programs.
-- These tools are necessary in HPC environments to ensure efficient, scalable, and conflict-free execution of distributed or parallel applications.
-
-The workflow is the same as for the simple run case. 
+The workflow is straightforward.
 
 Workflow:
-1. access OMEGA GPUs using `gpus` function
-2. run bash file `simpleRun.sh` to execute GITRm
-
-To read more about the gpus function and how to use it refer to the previous section of this page [Accessing Omega GPUs](###_Accessing_Omega_GPUs).
-
-Running GITRm in parallel can be done using the `parallelRun.sh` file reported below. Since you will not be working only with your local node the SLURM manager must be called. Hence, form the target directory you can run GITRm in parallel by typing:
+1. run bash file `sbatchRun.sh` to execute GITRm
 
 ```bash
-sbatch parallelRun.sh
+sbatch sbatchRun.sh
 ```
-
+** A working version of `sbatchRun.sh` will be posted when available **
+---
 # ISSUE - resource management conflicts
 
-While running GITRm in parallel the slurm Run `srun` command is called twice: 
+While running GITRm the slurm Run `srun` command could be involuntarily called twice: 
 - the first time within `gpus` for resource allocation 
-- the second time within `parallelRun.sh` to execute GITRm 
+- the second time within `sbatchRun.sh` to execute GITRm 
 
 If the second `srun` call includes additional or conflicting resource allocation parameters, it can cause a resource allocation conflict.
 Resources allocated by the `gpus` function are automatically inherited within the session.
