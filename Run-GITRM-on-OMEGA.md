@@ -257,5 +257,3 @@ If none of the above resolves the issue, contact your cluster administrator. Pro
      scontrol show partition gpus
      ```
 
-Let me know if you need further assistance debugging this issue!
-
