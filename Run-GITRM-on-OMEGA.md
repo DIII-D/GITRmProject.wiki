@@ -171,3 +171,91 @@ To watch how many GPUs are running in your session, type:
 watch nvidia-smi
 ``` 
 
+The error message `Invalid generic resource (gres) specification` indicates an issue with the `--gres=gpu:v100:1` parameter in your `srun` command. Here are potential reasons for this error and how to resolve it:
+
+---
+
+### GPU Type (`v100`) May Not Be Available**
+   - Slurm run expects a valid GPU type in the `--gres` flag, and `v100` might not be configured on your cluster or in the specified partition (`gpus`).
+   - **Solution**: Verify the available GPU types by running:
+     ```bash
+     scontrol show nodes
+     ```
+     Look for lines like this in the output:
+     ```
+     Gres=gpu:<type>:<count>
+     ```
+     Replace `v100` with the appropriate GPU type from the output. For example:
+     ```bash
+     --gres=gpu:<type>:1
+     ```
+     Example:
+     ```bash
+     srun -p gpus -N 1 -n 16 --gres=gpu:tesla:1 --cpu-bind=cores $bin
+     ```
+
+---
+
+### **2. The Partition May Not Support GPUs**
+   - The partition you specified (`-p gpus`) might not be configured to support GPU allocation.
+   - **Solution**: Check if the partition is GPU-enabled by running:
+     ```bash
+     scontrol show partition gpus
+     ```
+     Ensure you see `Gres=gpu` in the output. If not, consult your system administrator for the correct partition to use.
+
+---
+
+### **3. GPU Resource Misconfiguration**
+   - The `--gres=gpu:v100:1` specification might be incompatible with the number of GPUs per node on your cluster.
+   - **Solution**: Check how GPUs are allocated on the nodes by running:
+     ```bash
+     scontrol show nodes
+     ```
+     - If nodes in your partition do not support GPU type `v100`, use the correct type.
+     - If nodes have fewer GPUs than requested (e.g., only one GPU per node), adjust your request accordingly.
+
+---
+
+### **4. Missing `--gres` Configuration in Slurm**
+   - Some clusters may not use the `--gres` flag for GPU allocation or require additional configuration.
+   - **Solution**: If your cluster does not support `--gres`, try removing the `--gres` flag:
+     ```bash
+     srun -p gpus -N 1 -n 16 --cpu-bind=cores $bin
+     ```
+     Alternatively, consult your system administrator to confirm if `--gres` is needed and properly configured.
+
+---
+
+### **5. Testing Without GPU Request**
+To isolate the issue, try running the command without GPU allocation to confirm other parameters are valid:
+```bash
+srun -p gpus -N 1 -n 16 --cpu-bind=cores $bin
+```
+If this works, the issue lies in the `--gres` flag or GPU configuration.
+
+---
+
+### **6. Verify `srun` Command Syntax**
+   - Ensure your command has the correct syntax:
+     ```bash
+     srun -p gpus -N 1 -n 16 --gres=gpu:<gpu_type>:1 --cpu-bind=cores $bin
+     ```
+     Replace `<gpu_type>` with the actual GPU type available on your cluster (e.g., `tesla`, `a100`, `p100`).
+
+---
+
+### **7. Contact the Cluster Administrator**
+If none of the above resolves the issue, contact your cluster administrator. Provide the following details:
+   - The exact `srun` command you used.
+   - The output of:
+     ```bash
+     scontrol show nodes
+     ```
+     and:
+     ```bash
+     scontrol show partition gpus
+     ```
+
+Let me know if you need further assistance debugging this issue!
+
