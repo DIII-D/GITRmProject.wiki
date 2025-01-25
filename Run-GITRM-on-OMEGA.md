@@ -110,7 +110,7 @@ $bin \
 From your target directory (`td`) run the following command and GITRm will be executed on single GPU:
 
 ```bash
-./simpleRun.sh
+./simpleRun.sh &>logfile
 ```
 Using the `sbatch` command before `./simpleRun.sh` is not needed since only the local node is requested.
 
