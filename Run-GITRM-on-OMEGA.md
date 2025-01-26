@@ -1,4 +1,4 @@
-## Run GITRm without sbatch 
+## Run GITRm without sbatch (interactive session)
 
 The simplest way of running GITRm consist in allocating the resources using a function called `gpus` and run the executable file once all inputs are ready. The simplicity of this approach comes at the cost of submitting jobs without using `sbatch` commands from SLURM.
 
