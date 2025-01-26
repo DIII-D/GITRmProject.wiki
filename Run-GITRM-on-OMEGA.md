@@ -61,7 +61,7 @@ gpus "gpus" 2 32
 ```
 - Allocates 2 nodes with 32 cores and 1 `v100` GPU on the `gpus` partition.
 
-When you run GPUs, your terminal should display the allocated Omega node. For example, if you are assigned node 09, you might see output similar to this:
+When you interactively access GPUs, your terminal should display the allocated Omega node. For example, if you are assigned node 09, you might see output similar to this:
 
 ```bash
 [username@omega09 yourdirectory]$
