@@ -182,7 +182,7 @@ nvidia-smi
 
 
 # define working directory root paths
-export ROOT=/home/cappellil/GITRMProject
+export ROOT=/home/username/GITRMProject
 
 echo "Root directory: $ROOT"
 
@@ -192,7 +192,7 @@ bin=$ROOT/MultiSpecies/build_OmegaGA-gitrm/GITRm
 echo "Executable path: $bin"
 
 # path to directory containing input files and output files (td = target directory)
-td=$ROOT/Dhyan_example/DIII-D-Shot_176971_GA
+td=$ROOT/your/targetdirectory
 
 echo "Target directory with input and output files: $td"
 
