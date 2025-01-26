@@ -129,7 +129,7 @@ If you want to use `sbatch` options and commands like `srun` or `mpirun`to run t
 sbatch sbatchRun.sh
 ```
 
-** Working version of `sbatchRun.sh`**
+### Working version of `sbatchRun.sh`
 
 ```bash
 #!/bin/bash   
@@ -179,7 +179,6 @@ echo "==== NVIDIA-SMI AT START ===="
 nvidia-smi
 
 # -------- SET GITRM PATHS -------- #
-
 
 # define working directory root paths
 export ROOT=/home/username/GITRMProject
