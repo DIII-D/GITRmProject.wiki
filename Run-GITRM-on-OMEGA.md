@@ -1,9 +1,9 @@
 ## Run GITRm without sbatch (interactive session)
 
-The simplest way of running GITRm consist in allocating the resources using a function called `gpus` and run the executable file once all inputs are ready. The simplicity of this approach comes at the cost of submitting jobs without using `sbatch` commands from SLURM.
+The simplest way of running GITRm consist in interactively allocating the resources using a function called `gpus` and run the executable file once all inputs are ready. The simplicity of this approach comes at the cost of submitting jobs without using `sbatch` commands from SLURM.
 
 Workflow:
-1. access OMEGA GPUs using `gpus` function
+1. access OMEGA resources using `gpus` function
 2. run bash file `simpleRun.sh` to execute GITRm
 
 ### Accessing Omega GPUs
@@ -11,7 +11,7 @@ Workflow:
 GITRm is usually compiled to run on GPUs, for this reason you might want to access GPUs in your cluster before launching the executable.
 In Omega GPUs can be accessed using the function called `gpus`. Suggestion: save `gpus` in your `~/.bashrc` file and source it: `source ~/.bashrc`.
 
-The `gpus` function is here reported, please NOTE even if `gpus` can allocate an amount of resources greater than 1 node, in the simple run of GITRm only one node will be used anyway.
+The `gpus` function is here reported:
 
 ```bash
 function gpus() {
@@ -121,19 +121,112 @@ Using the `sbatch` command before `./simpleRun.sh` is not needed since job was a
 
 ---
 
-## Running GITRm with SLURM (not working yet)
+## Running GITRm with SLURM
 
-If you want to use `sbatch`, commands like `srun` or `mpirun` are used to run the executable. These commands are used primarily in High-Performance Computing (HPC) and parallel computing environments where multiple CPUs, GPUs, or distributed computing nodes are involved. 
-
-The workflow is straightforward.
-
-Workflow:
-1. run bash file `sbatchRun.sh` to execute GITRm
+If you want to use `sbatch` options and commands like `srun` or `mpirun`to run the executable in High-Performance Computing (HPC) and parallel computing environments where multiple CPUs, GPUs, and nodes are involved. You just need to run an executable as `sbatchRun.sh` which is shown below.
 
 ```bash
 sbatch sbatchRun.sh
 ```
-** A working version of `sbatchRun.sh` will be posted when available **
+
+** Working version of `sbatchRun.sh`**
+
+```bash
+#!/bin/bash   
+#SBATCH --job-name=GITRM_dhyan_test    # Job name
+#SBATCH --output=log.%j                # Standard output and error log
+#SBATCH --error=log.%j                 # error written in log for this case
+#SBATCH --ntasks=1                     # Number of tasks (default is 1)
+#SBATCH --cpus-per-task=8              # Number of CPU cores per task
+#SBATCH --mem=16G                       # Memory per node (e.g., 8GB)
+#SBATCH --time=02:00:00                # Time limit (hh:mm:ss)
+#SBATCH --partition=gpus               # Partition or queue to use (run sinfo to list available partitions)
+#SBATCH --nodes=1                      # Number of nodes (default 1). 1 Node refer to a complete computer system or server that is part of the cluster
+#SBATCH --gres=gpu:1                   # Request 1 GPU                                       # MPI is to run across multiple nodes (i.e. multiple computers)
+
+# echo commands will be printed in log file
+
+echo "Job started on $(hostname) at $(date)"  
+echo "SLURM_JOB_ID: ${SLURM_JOB_ID}"
+
+# -------- MODULE MANAGEMENT -------- #
+
+echo "Purging modules..."
+module purge
+
+echo "Loading gcc/8.x..."
+module load gcc/8.x                      # Loads GCC version 8.x
+
+echo "Loading env/gcc8.x..."             # Loads GCC version 8.x from related environment
+module load env/gcc8.x
+
+echo "Loading nvidia_hpc_sdk/20.11..."   # Loads the NVIDIA HPC SDK version 20.11, which includes tools and libraries for GPU programming
+module load mfem/4.6-nvhpc23.11-mpi-cuda
+# module load nvidia_hpc_sdk/20.11
+
+echo "Modules loaded:"
+module list
+
+
+# -------- ALLOCATED RESOURCE INFORMATION -------- #
+
+# Log the allocated resources
+echo "Job ID: $SLURM_JOB_ID"
+echo "Allocated Resources:"
+scontrol show job $SLURM_JOB_ID
+echo "CUDA_VISIBLE_DEVICES: $CUDA_VISIBLE_DEVICES" # if 0 -> 1 GPU available, if 0,1 -> 2 GPUs available and so on 0,1,2 -> 3 GPUs...
+echo "==== NVIDIA-SMI AT START ===="
+nvidia-smi
+
+# -------- SET GITRM PATHS -------- #
+
+
+# define working directory root paths
+export ROOT=/home/cappellil/GITRMProject
+
+echo "Root directory: $ROOT"
+
+# define GITRM executable file path
+bin=$ROOT/MultiSpecies/build_OmegaGA-gitrm/GITRm
+
+echo "Executable path: $bin"
+
+# path to directory containing input files and output files (td = target directory)
+td=$ROOT/Dhyan_example/DIII-D-Shot_176971_GA
+
+echo "Target directory with input and output files: $td"
+
+# Define input files names
+prof_solps=profiles_solps_final_new.nc     # plasma profile
+prof_flux=DIII-D_flux.nc                   # sampling flux distribution
+solps_matrix=lu.nc                         # transfer data from plasma matrix to GITRm matrix (linear algebra)
+bfile=bField.nc                            # magnetic field file
+mesh=176971_2.osh                          # mesh file
+
+echo "Launching executable."
+
+srun $bin --kokkos-ndevices=1 \
+ ${td}/${mesh}\
+ ${td}/gitrm_sep_1.ptn \
+ ${td}/$prof_solps \
+ ${td}/$prof_flux \
+ ${td}/$bfile \
+ ${td}/$solps_matrix \
+ ${td}/ADAS_Rates_C.nc \
+ ${td}/ADAS_Rates_W.nc \
+ ${td}/ftridynSelf.nc \
+ ${td}/surface_model_GITRm_rustbca_C_W_d.nc \
+ -
+
+echo "run command executed."
+
+echo "==== NVIDIA-SMI AT END ===="
+nvidia-smi
+
+```
+
+
+
 ---
 # ISSUE - resource management conflicts
 
