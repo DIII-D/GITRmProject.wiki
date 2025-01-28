@@ -62,6 +62,23 @@ module load nvidia_hpc_sdk/20.11
 mkdir -p $ROOT
 cd $ROOT
 
+# INSTALL NETCDF
+#NETCDF >=4.6.3 (git checkout #VERSION)
+
+if [ ! -d $NETCDF ]
+then
+mkdir -p $NETCDF
+git clone https://github.com/Unidata/netcdf-c.git
+
+
+cd ${NETCDF%%install}
+cmake ../netcdf-c -DCMAKE_CXX_COMPILER=$ROOT/kokkos/bin/nvcc_wrapper -DCMAKE_INSTALL_PREFIX=$NETCDF
+make -j 8 install
+cd ..
+fi 
+echo "\n---------- netcdf-c install completed -------------\n"
+
+
 # INSTALL KOKKOS
 #KOKKOS -> 3.7.01 (git checkout #VERSION)
 
@@ -75,11 +92,21 @@ git checkout 3.7.01
 cd ..
 
 cd ${KK%%install}
-cmake ../kokkos -DCMAKE_CXX_COMPILER=$ROOT/kokkos/bin/nvcc_wrapper -DKokkos_ARCH_VOLTA70=ON -DKokkos_ENABLE_SERIAL=ON -DKokkos_ENABLE_OPENMP=off -DKokkos_ENABLE_CUDA=on -DKokkos_ENABLE_CUDA_LAMBDA=on -DKokkos_ENABLE_DEBUG=on-DKokkos_ENABLE_PROFILING=on -DCMAKE_INSTALL_PREFIX=$KK
+cmake ../kokkos -DCMAKE_CXX_COMPILER=$ROOT/kokkos/bin/nvcc_wrapper \ 
+ -DKokkos_ARCH_VOLTA70=ON \
+ -DKokkos_ENABLE_SERIAL=ON \
+ -DKokkos_ENABLE_OPENMP=off \
+ -DKokkos_ENABLE_CUDA=on \
+ -DKokkos_ENABLE_CUDA_LAMBDA=on \
+ -DKokkos_ENABLE_DEBUG=on \
+ -DKokkos_ENABLE_PROFILING=on \
+ -DCMAKE_INSTALL_PREFIX=$KK
+
 make -j 8 install
 cd ..
 fi 
 echo "\n---------- kokkos install completed -------------\n"
+
 # omega_h
 if [ ! -d $OH ]
 then
@@ -103,6 +130,8 @@ cmake ../omega_h \
 make VERBOSE=1 -j8 install
 cd ..
 fi
+
+echo "\n---------- Omega_h install completed -------------\n"
 
 # engpar
 if [ ! -d $ENGPAR ]
@@ -179,8 +208,8 @@ cd $ROOT
 git clone -b MultiSpecies git@github.com:SCOREC/gitrm.git
 cd gitrm
 git pull
-sed -i "s,<hdf5.h>,\"${H5_INCLUDE_}\",g" src/GitrmInputOutput.hpp
-sed -i "s,<hdf5.h>,\"${H5_INCLUDE_}\",g" src/GitrmSpectroscopy.cpp
+#sed -i "s,<hdf5.h>,\"${H5_INCLUDE_}\",g" src/GitrmInputOutput.hpp
+#sed -i "s,<hdf5.h>,\"${H5_INCLUDE_}\",g" src/GitrmSpectroscopy.cpp
 cd ..
 cd $ROOT
 mkdir -p $GITRM
