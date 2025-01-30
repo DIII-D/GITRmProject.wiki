@@ -92,7 +92,7 @@ git checkout 3.7.01
 cd ..
 
 cd ${KK%%install}
-cmake ../kokkos -DCMAKE_CXX_COMPILER=$ROOT/kokkos/bin/nvcc_wrapper \ 
+cmake ../kokkos -DCMAKE_CXX_COMPILER=$ROOT/kokkos/bin/nvcc_wrapper \
  -DKokkos_ARCH_VOLTA70=ON \
  -DKokkos_ENABLE_SERIAL=ON \
  -DKokkos_ENABLE_OPENMP=off \
